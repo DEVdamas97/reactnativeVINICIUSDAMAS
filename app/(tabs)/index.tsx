@@ -1,98 +1,98 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React, { useState } from "react";
+import {
+  Image,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+  useColorScheme,
+} from "react-native";
+import { styles } from "./styles";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+export default function App() {
+  const systemTheme = useColorScheme();
+  const [theme, setTheme] = useState(systemTheme);
 
-export default function HomeScreen() {
+  const toggleTheme = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  };
+
+  const colors =
+    theme === "dark"
+      ? {
+          background: "#121212",
+          card: "#1e1e1e",
+          text: "#ffffff",
+        }
+      : {
+          background: "#f5f6fa",
+          card: "#ffffff",
+          text: "#000000",
+        };
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      
+      {/* BOTÃO TEMA */}
+      <TouchableOpacity
+        onPress={toggleTheme}
+        style={styles.themeButton}
+      >
+        <Text style={{ color: colors.text }}>
+          Modo {theme === "dark" ? "Light ☀️" : "Dark 🌙"}
+        </Text>
+      </TouchableOpacity>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <ScrollView style={styles.content}>
+
+        {/* HEADER */}
+        <View style={styles.logoti}>
+          <Image
+            source={require("../../assets/images/react-logo.png")}
+            style={styles.logo}
+          />
+          <Text style={[styles.title, { color: colors.text }]}>
+            Painel SEDUC
+          </Text>
+        </View>
+
+        {/* CARDS */}
+        <View style={styles.cards}>
+          <View style={[styles.card, { backgroundColor: colors.card }]}>
+            <Text style={styles.cardTitle1}>12</Text>
+            <Text style={{ color: colors.text }}>Aulas</Text>
+          </View>
+
+          <View style={[styles.card, { backgroundColor: colors.card }]}>
+            <Text style={styles.cardTitle1}>30</Text>
+            <Text style={{ color: colors.text }}>Alunos</Text>
+          </View>
+
+          <View style={[styles.card, { backgroundColor: colors.card }]}>
+            <Text style={styles.cardTitle1}>5</Text>
+            <Text style={{ color: colors.text }}>Projetos</Text>
+          </View>
+
+          <View style={[styles.card, { backgroundColor: colors.card }]}>
+            <Text style={styles.cardTitle1}>2</Text>
+            <Text style={{ color: colors.text }}>Pendências</Text>
+          </View>
+        </View>
+
+        {/* BOTÕES */}
+        <TouchableOpacity style={styles.button1}>
+          <Text style={styles.buttonText1}>Conquista</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.button2}>
+          <Text style={styles.buttonText2}>Configuração</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.button3}>
+          <Text style={styles.buttonText3}>Ver</Text>
+        </TouchableOpacity>
+
+      </ScrollView>
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
